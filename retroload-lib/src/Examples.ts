@@ -640,7 +640,7 @@ export function getExamplesInternal(): InternalExampleDefinition[] {
 }
 
 export function getExamples(): ExampleDefinition[] {
-  return examples.map((example: InternalExampleDefinition) => ({
+  return examples.map((example) => ({
     machine: example.machine,
     adapter: example.adapter,
     url: getUrl(example),

@@ -80,7 +80,7 @@ function encode(recorder: RecorderInterface, ba: BufferAccess, options: OptionCo
   }
   const copyProtected = options.isFlagSet(kcBasicProtectedOption);
   const basicType = options.getArgument(kcBasicTypeOption);
-  const typeByte: number = typeMap[basicType] + (copyProtected ? 0x04 : 0x00);
+  const typeByte = typeMap[basicType] + (copyProtected ? 0x04 : 0x00);
 
   const firstBlockBa = BufferAccess.create(128);
   firstBlockBa.writeUint8(typeByte);

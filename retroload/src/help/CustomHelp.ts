@@ -1,4 +1,4 @@
-import {type AdapterDefinition, type OptionDefinition} from 'retroload-lib';
+import {type AdapterDefinition} from 'retroload-lib';
 import {type CustomCommand} from './CustomCommand.js';
 import {Help} from 'commander';
 
@@ -14,9 +14,9 @@ export class CustomHelp extends Help {
 
     const adaptersSorted = this.adapters.sort((a, b) => a.label.localeCompare(b.label));
 
-    const adapterList = adaptersSorted.map((adapter: AdapterDefinition) => {
+    const adapterList = adaptersSorted.map((adapter) => {
       const adapterOptionsSorted = adapter.options.sort((a, b) => a.name.localeCompare(b.name));
-      const adapterOptions = adapterOptionsSorted.map((option: OptionDefinition) => helper.formatItem(`  --${option.name}`, 20, option.description, helper));
+      const adapterOptions = adapterOptionsSorted.map((option) => helper.formatItem(`  --${option.name}`, 20, option.description, helper));
 
       let adapterDetails = `  ${adapter.label} (${adapter.name})`;
       if (adapterOptions.length > 0) {
