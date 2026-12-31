@@ -45,7 +45,7 @@
     "retroload-decode": "dist/retroload-decode.js"
   },
   "dependencies": {
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "retroload-lib": "^0.0.32"
   }
 }
